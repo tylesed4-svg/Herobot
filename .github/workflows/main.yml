@@ -10,9 +10,14 @@ jobs:
       - uses: actions/checkout@v7
       - name: Add data pack into jar
         run: |
+          find . -type f -not -path './.git/*'
+          JAR=$(find . -iname 'herobot*.jar' -not -iname 'herobot-pro*' | head -n 1)
+          ZIP=$(find . -iname '*brain*.zip' | head -n 1)
+          if [ -z "$JAR" ]; then echo "::error::HeroBot jar repo mein nahi hai"; exit 1; fi
+          if [ -z "$ZIP" ]; then echo "::error::herobot_pro_brain.zip repo mein nahi hai"; exit 1; fi
           mkdir -p out tmp
-          cp herobot*.jar out/herobot-pro.jar
-          unzip -o *brain*.zip 'data/*' -d tmp
+          cp "$JAR" out/herobot-pro.jar
+          unzip -o "$ZIP" 'data/*' -d tmp
           cd tmp
           zip -r ../out/herobot-pro.jar data
       - uses: actions/upload-artifact@v7
