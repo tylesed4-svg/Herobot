@@ -1,0 +1,21 @@
+name: Build HeroBot Pro
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Add data pack into jar
+        run: |
+          mkdir -p out tmp
+          cp herobot*.jar out/herobot-pro.jar
+          unzip -o *brain*.zip 'data/*' -d tmp
+          cd tmp
+          zip -r ../out/herobot-pro.jar data
+      - uses: actions/upload-artifact@v7
+        with:
+          name: herobot-pro
+          path: out/herobot-pro.jar
